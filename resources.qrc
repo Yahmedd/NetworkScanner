@@ -1,0 +1,15 @@
+<RCC>
+  <qresource>
+    <file>icons/menu_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/logout_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/home_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/communities_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24 (1).png</file>
+    <file>icons/communities_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/network_check_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/network_ping_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/radar_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/sensors_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/settings_ethernet_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+    <file>icons/travel_explore_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.png</file>
+  </qresource>
+</RCC>
