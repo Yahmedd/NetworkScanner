@@ -4,6 +4,10 @@ A Python desktop application for network discovery, host enumeration, port scann
 
 The project provides a graphical interface built with **PySide6** and uses **Nmap** through the `python-nmap` wrapper.
 
+![Dashboard: the hosts found on a lab network, on a map with one square per address](assets/dashboard.png)
+
+The screenshot uses invented lab data.
+
 ## Overview
 
 Network Scanner provides a simple graphical interface for common network reconnaissance and assessment tasks.
@@ -54,11 +58,15 @@ Example operation:
 192.168.1.0/24
 ```
 
-Nmap discovery is performed using:
+Three discovery methods are available:
 
-```text
--sn -n --max-retries 2
-```
+| Method | Nmap options |
+|---|---|
+| Standard | `-sn --max-retries 2` |
+| ARP | `-sn -PR --max-retries 2` |
+| Ping | `-sn -PE --max-retries 2` |
+
+Scans run in the background, so the window stays usable.
 
 For each discovered host, the application can display:
 
@@ -67,7 +75,7 @@ For each discovered host, the application can display:
 - MAC address
 - hardware vendor
 
-Discovered hosts are also represented visually in the application's dashboard.
+The dashboard shows the network as a map with one square per address, for networks up to /24. Hosts that answered are filled, and listed in a table below.
 
 ## Supported Scan Modes
 
@@ -130,7 +138,7 @@ The interface displays information returned by Nmap, including:
 - OS-detection confidence
 - host discovery information
 
-Clicking a discovered host also performs additional OS fingerprinting and displays host details.
+Selecting a filled square, or double-clicking a row, also performs additional OS fingerprinting and displays host details.
 
 ## Export
 
@@ -144,7 +152,6 @@ Scan and discovery results can be exported directly from the interface as a `.tx
 | GUI | PySide6 / Qt |
 | Network Scanner | Nmap |
 | Python Integration | python-nmap |
-| UI Design | Qt Designer |
 | Resource Management | Qt Resource System |
 
 ## Installation
@@ -182,9 +189,9 @@ python main.py
 
 ```text
 NetworkScanner/
+├── assets/
 ├── icons/
 ├── interface.py
-├── interface.ui
 ├── main.py
 ├── resources.qrc
 ├── resources_rc.py
@@ -200,13 +207,9 @@ NetworkScanner/
 
 Contains the application logic, Nmap integration, host discovery, scan execution, result processing, host-detail functionality, and result export.
 
-**`interface.ui`**
-
-Qt Designer source for the graphical interface.
-
 **`interface.py`**
 
-Generated PySide6 interface code.
+Window layout, style and the address map.
 
 **`resources.qrc` / `resources_rc.py`**
 
